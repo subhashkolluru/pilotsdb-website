@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PilotsDB FAQ</title>
-<meta name="description" content="Answers about the PilotsDB logbook app: offline use, devices, your data, simulators, approaches, backup and more.">
+<meta name="description" content="Answers about the PilotsDB logbook app: offline use, devices, your data, simulators, approaches, iCloud Sync, export, backup and more.">
 <link rel="canonical" href="https://pilotsdb.com/faq/">
 <link rel="icon" type="image/png" href="../assets/img/pilotsdb-icon-48.png">
 <link rel="apple-touch-icon" href="../assets/img/pilotsdb-icon-180.png">
@@ -12,11 +12,11 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PilotsDB FAQ">
-<meta property="og:description" content="Answers about the PilotsDB logbook app: offline use, devices, your data, simulators, approaches, backup and more.">
+<meta property="og:description" content="Answers about the PilotsDB logbook app: offline use, devices, your data, simulators, approaches, iCloud Sync, export, backup and more.">
 <meta property="og:url" content="https://pilotsdb.com/faq/">
 <meta property="og:image" content="https://pilotsdb.com/assets/img/pilotsdb-share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=b5530381">
+<link rel="stylesheet" href="../assets/style.css?v=fe37c77e">
 </head>
 <body>
 <header class="wrap bar">
@@ -36,13 +36,14 @@
   <section class="card text-card" id="before">
   <h2>Before you start</h2>
   <h3>Does it work offline?</h3>
-  <p>Yes. You need a connection to sign in the first time. After that you can log flights, check your currency and make a PDF without one. Backup to iCloud needs a connection.</p>
+  <p>Yes. You need a connection to sign in the first time. After that you can log flights, check your currency and make a PDF without one. Backup to iCloud and iCloud Sync need a connection.</p>
   <h3>Which devices does it work on?</h3>
   <p>iPhone and iPad with iOS or iPadOS 15.1 or later, and a Mac with an Apple chip.</p>
   <h3>Why do I sign in with Apple?</h3>
   <p>So that each pilot has their own logbook and their own iCloud backups. On a shared iPad, another pilot’s Apple Account does not open yours.</p>
-  <h3>Can I use it on my iPhone and my iPad?</h3>
-  <p>Yes, but each one keeps its own copy. A flight that you log on one does not show on the other by itself. You can move your whole logbook across with a backup.</p>
+  <h3>Can I use it on my iPhone, iPad and Mac?</h3>
+  <p>Yes. Turn on iCloud Sync, and a flight that you log on one shows on the others. Without it, each device keeps its own logbook, and you can move the whole logbook across with a backup.</p>
+  <p>The <a href="../guide/#sync">guide</a> shows how to turn it on. It needs version 2.0. If the App Store still shows an older version, 2.0 is on its way.</p>
   <h3>How do I bring in my old flights?</h3>
   <p>From a spreadsheet: open Profile, Data &amp; Backup, then Import from the PilotsDB template. From a paper logbook: open Profile, then Paper totals, and enter the totals from your last page. You can add older flights later, and nothing counts twice.</p>
   </section>
@@ -62,19 +63,25 @@
   <section class="card text-card" id="data">
   <h2>Your data</h2>
   <h3>Where is my data kept?</h3>
-  <p>Your logbook stays on your device, with optional backup in your own iCloud. Our sign-in server keeps your Apple user ID, and your name and email address if Apple shares them. It does not keep your logbook.</p>
+  <p>Your logbook stays on your device, with optional backup and sync in your own iCloud. Our sign-in server keeps your Apple user ID, and your name and email address if Apple shares them. It does not keep your logbook.</p>
   <h3>How do I back up my logbook?</h3>
   <p>Open Profile, then Data &amp; Backup. Turn on Auto Backup to keep a copy in your own iCloud, or tap Backup Now to make one right away. Export Backup File saves your whole logbook in one file that you can keep anywhere.</p>
+  <h3>Is iCloud Sync a backup?</h3>
+  <p>No. A flight that you delete leaves every device, and waits in Recently Deleted. So keep Auto Backup on as well.</p>
   <h3>How do I get my logbook back on a new device?</h3>
   <p>Sign in with the same Apple Account, then open Profile, Data &amp; Backup, and tap Restore from iCloud. If you saved a backup file, tap Import Backup File instead.</p>
+  <p>If another device of yours has iCloud Sync on, turn it on on the new one too and tap Join.</p>
   <h3>What happens if I delete a flight?</h3>
   <p>It moves to Recently Deleted, in Profile. Choose it there and tap Restore to put it back.</p>
   <h3>Can I get my logbook out?</h3>
-  <p>Yes, in two ways. A PDF is for reading, printing and sharing. A backup file holds the whole logbook and its photos, and PilotsDB can open it again.</p>
-  <h3>How do I export my logbook as a PDF?</h3>
-  <p>On Reports or Profile, tap Export PDF. Choose Full logbook, Last page, or Date range.</p>
+  <p>Yes. You can export your flights as an Excel or CSV file, all of them or between two dates, with one flight on each row. A PDF is for reading, printing and sharing. A backup file holds the whole logbook and its photos, and PilotsDB can open it again.</p>
+  <p>The Excel and CSV export needs version 2.0. If the App Store still shows an older version, 2.0 is on its way.</p>
+  <h3>How do I export my logbook?</h3>
+  <p>On Reports or Profile, tap Export. Choose PDF, Excel or CSV, and then the whole logbook or a date range. A PDF can also be of the last page only.</p>
+  <p>Before version 2.0 the button is called Export PDF, and makes a PDF.</p>
   <h3>How do I delete my account and data?</h3>
-  <p>Open Profile, then Data &amp; Backup, and tap Delete Account. It removes your account from our server, this account's logbook from the device, and its iCloud backups if iCloud can be reached. This cannot be undone.</p>
+  <p>Open Profile, then Data &amp; Backup, and tap Delete Account. It removes your account from our server, this account’s logbook from the device, and its backups and synced logbook in iCloud if iCloud can be reached. This cannot be undone.</p>
+  <p>If you use iCloud Sync, your other devices keep their own copy.</p>
   </section>
   <p class="note">Something else? <a href="../support/">Write to me</a>.</p>
 </div>

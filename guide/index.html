@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PilotsDB guide</title>
-<meta name="description" content="How to use the PilotsDB logbook app: set up, import, logging, finding and restoring flights, currency, documents, PDF and backup.">
+<meta name="description" content="How to use the PilotsDB logbook app: set up, import, logging, finding and restoring flights, currency, documents, export, iCloud Sync and backup.">
 <link rel="canonical" href="https://pilotsdb.com/guide/">
 <link rel="icon" type="image/png" href="../assets/img/pilotsdb-icon-48.png">
 <link rel="apple-touch-icon" href="../assets/img/pilotsdb-icon-180.png">
@@ -12,11 +12,11 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PilotsDB guide">
-<meta property="og:description" content="How to use the PilotsDB logbook app: set up, import, logging, finding and restoring flights, currency, documents, PDF and backup.">
+<meta property="og:description" content="How to use the PilotsDB logbook app: set up, import, logging, finding and restoring flights, currency, documents, export, iCloud Sync and backup.">
 <meta property="og:url" content="https://pilotsdb.com/guide/">
 <meta property="og:image" content="https://pilotsdb.com/assets/img/pilotsdb-share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=b5530381">
+<link rel="stylesheet" href="../assets/style.css?v=fe37c77e">
 </head>
 <body>
 <header class="wrap bar">
@@ -38,7 +38,7 @@
     <div><h2>Log</h2><ul><li><a href="#log">Log a flight</a></li><li><a href="#times">Out, off, on and in</a></li><li><a href="#instrument">Approaches, PPC and IPC</a></li><li><a href="#simulator">Simulator sessions</a></li></ul></div>
     <div><h2>Find and change</h2><ul><li><a href="#find">Find a flight</a></li><li><a href="#change">Change or delete a flight</a></li><li><a href="#restore-flight">Restore a flight</a></li></ul></div>
     <div><h2>Stay current</h2><ul><li><a href="#dashboard">The Dashboard</a></li><li><a href="#currency">Currency</a></li><li><a href="#limits">Flight time and duty limits</a></li><li><a href="#requirements">Change what is counted</a></li><li><a href="#documents">Documents and expiry dates</a></li></ul></div>
-    <div><h2>Keep and share</h2><ul><li><a href="#reports">Reports and PDF</a></li><li><a href="#backup">Backup</a></li><li><a href="#restore">Restore, or a new phone</a></li><li><a href="#devices">iPhone, iPad and Mac</a></li><li><a href="#account">Help, signing out and your account</a></li></ul></div>
+    <div><h2>Keep and share</h2><ul><li><a href="#reports">Reports and PDF</a></li><li><a href="#export">Excel and CSV</a></li><li><a href="#sync">iCloud Sync</a></li><li><a href="#backup">Backup</a></li><li><a href="#restore">Restore, or a new phone</a></li><li><a href="#devices">iPhone, iPad and Mac</a></li><li><a href="#account">Help, signing out and your account</a></li></ul></div>
   </nav>
   <section class="card text-card" id="start">
   <div class="said"><h2>Set up</h2>
@@ -90,6 +90,7 @@
   <p>These four times are optional. Choose <b>UTC</b> or <b>Local</b> above them. The date goes by the same clock as the times, and the <b>i</b> next to it says which one it is.</p>
   <p>Out and in fill in the total time of a new flight. Add off and on, and PilotsDB also fills in day and night, single or multi engine, cross-country, and takeoffs and landings.</p>
   <p>Day and night are an estimate along your route, and both airports have to be ones PilotsDB knows. Check the numbers before you save. You can change any of them, and what you type yourself stays.</p>
+  <p>When you correct a time of a saved flight, the hours that matched the old times go with it. Hours that you entered differently stay, and a line under the times names the ones to check.</p>
   <h3>Duty period</h3>
   <p>Under the times, enter when your duty started and ended, and the duty hours are filled in. With several legs in one duty, enter the same start and end on each. It counts once.</p>
   <a class="up" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg>All topics</a></div>
@@ -136,6 +137,7 @@
   <h3>An earlier version of a flight</h3>
   <ol class="steps"><li><span>Open the flight in the Logbook and scroll to <b>Earlier versions</b> at the end. It shows once a flight has been changed.</span></li><li><span>Tap <b>Restore</b> beside the version you want, then <b>Restore</b> again.</span></li></ol>
   <p>The version you have now stays in that list, so you can change your mind.</p>
+  <p>With iCloud Sync on, what you restore comes back on your other devices too.</p>
   <a class="up" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg>All topics</a></div>
   </section>
   <section class="card text-card" id="dashboard">
@@ -184,10 +186,36 @@
   <div class="said"><h2>Reports and PDF</h2>
   <p>The Reports tab shows your hours for each month, with the year before beside them. Tap <b>By year</b>, <b>By type</b> or <b>By registration</b>.</p>
   <h3>To make a PDF of your logbook</h3>
-  <ol class="steps"><li><span>On Reports or Profile, tap <b>Export PDF</b>.</span></li><li><span>Choose <b>Full logbook</b>, <b>Last page</b> or <b>Date range</b>.</span></li><li><span>Turn on <b>Sign pages</b> if you want your signature and the date on every page. Without it, both lines stay blank to sign by hand.</span></li><li><span>Tap <b>Export</b>, then save or share the file.</span></li></ol>
+  <ol class="steps"><li><span>On Reports or Profile, tap <b>Export</b>. PDF is already chosen. Before version 2.0 the button is called Export PDF.</span></li><li><span>Choose <b>Full logbook</b>, <b>Last page</b> or <b>Date range</b>.</span></li><li><span>Turn on <b>Sign pages</b> if you want your signature and the date on every page. Without it, both lines stay blank to sign by hand.</span></li><li><span>Tap <b>Export</b>, then save or share the file.</span></li></ol>
   <p>Rows show one decimal and the totals add the exact times, so adding the rows by hand can differ a little. The page says so.</p>
   <a class="up" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg>All topics</a></div>
   <div class="shot"><div class="phone"><img src="../assets/img/iphone-reports.webp" width="760" height="1652" alt="Reports in PilotsDB, with a chart of the hours in each month." loading=lazy></div></div>
+  </section>
+  <section class="card text-card" id="export">
+  <div class="said"><h2>Excel and CSV</h2>
+  <ol class="steps"><li><span>On Reports or Profile, tap <b>Export</b>.</span></li><li><span>Choose <b>Excel</b> or <b>CSV</b>, then <b>Full logbook</b> or <b>Date range</b>.</span></li><li><span>Tap <b>Export</b>, then save or share the file.</span></li></ol>
+  <p>You get one flight on each row, the oldest first. Use it to keep a copy, to work with your hours in a spreadsheet, or to move to another logbook.</p>
+  <p>The columns are those of the PilotsDB import template, so PilotsDB can read the file again.</p>
+  <p>Photos, paper totals, certificates and aircraft settings are not in it. For those, make a backup file.</p>
+  <p>This needs version 2.0. If the App Store still shows an older version, 2.0 is on its way.</p>
+  <a class="up" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg>All topics</a></div>
+  </section>
+  <section class="card text-card" id="sync">
+  <div class="said"><h2>iCloud Sync</h2>
+  <p>One logbook on your iPhone, iPad and Mac, through your own iCloud. It is off until you turn it on. Every device keeps the whole logbook, and works without a connection.</p>
+  <p>This needs version 2.0. If the App Store still shows an older version, 2.0 is on its way.</p>
+  <h3>To turn it on</h3>
+  <ol class="steps"><li><span>Each device needs version 2.0, and the same Apple Account in PilotsDB and in iCloud.</span></li><li><span>On the first device, open Profile, then <b>iCloud Sync</b>, and turn it on. Tap <b>Start Here</b> and wait until it says that iCloud Sync is on.</span></li><li><span>Do the same on the next device. It shows both logbooks and what will happen. If that looks right, tap <b>Join</b>.</span></li></ol>
+  <p>Nothing changes on a device before you tap. PilotsDB also keeps a copy of the logbook that was there, and <b>Undo Last Restore</b> in Data &amp; Backup brings it back.</p>
+  <h3>Every day</h3>
+  <p>Log a flight on one device, and it shows on the others while PilotsDB is open there. How soon is up to iCloud. To look at once, pull the page down. Photos come after their flights.</p>
+  <p>If you change the same flight on two devices, the later change counts. The other one stays under <b>Earlier versions</b> of that flight.</p>
+  <p>When only you can decide, the iCloud Sync page asks. For example, when the same flight was logged on two devices.</p>
+  <h3>Good to know</h3>
+  <p>Sync is not a backup, because a flight that you delete leaves every device and goes into Recently Deleted. So keep <b>Auto Backup</b> on.</p>
+  <p>Your profile picture, Auto Backup and unfinished flights stay on each device.</p>
+  <p>If it says that iCloud is off, open the Settings app, tap your name, then iCloud, and turn on iCloud Drive for PilotsDB.</p>
+  <a class="up" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg>All topics</a></div>
   </section>
   <section class="card text-card" id="backup">
   <div class="said"><h2>Backup</h2>
@@ -200,12 +228,16 @@
   <div class="said"><h2>Restore, or a new phone</h2>
   <ol class="steps"><li><span>Sign in with the same Apple Account.</span></li><li><span>Open Profile, then <b>Data &amp; Backup</b>.</span></li><li><span>Tap <b>Restore from iCloud</b> for the newest backup. <b>Choose an Older Backup</b> shows the date and the number of flights of each one. If you saved a backup file, tap <b>Import Backup File</b> instead.</span></li></ol>
   <p>A restore puts the backup in place of the logbook on the device. PilotsDB keeps a copy of what was there, and <b>Undo Last Restore</b> brings it back.</p>
+  <p>With iCloud Sync on, a restore turns it off on that device first. Your other devices keep their logbook.</p>
+  <h3>A new phone, with iCloud Sync</h3>
+  <p>If another device of yours has iCloud Sync on, turn it on on the new phone too and tap <b>Join</b>. Your logbook comes from there.</p>
   <a class="up" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg>All topics</a></div>
   </section>
   <section class="card text-card" id="devices">
   <div class="said"><h2>iPhone, iPad and Mac</h2>
   <p>It is the same app on all three. On an iPad you can turn it sideways, and the Aircraft tab shows the list and the aircraft next to each other. On a Mac with an Apple chip, get it from the App Store.</p>
-  <p>Each device keeps its own logbook. To bring it from one to another, tap <b>Backup Now</b> on the first and <b>Restore from iCloud</b> on the second. It takes the place of the logbook there.</p>
+  <p>To have the same logbook on all of them, turn on <a href="#sync">iCloud Sync</a>.</p>
+  <p>Without it, each device keeps its own logbook. To bring it from one to another, tap <b>Backup Now</b> on the first and <b>Restore from iCloud</b> on the second. It takes the place of the logbook there.</p>
   <p>PilotsDB is light or dark along with your device, and it follows the text size you chose there.</p>
   <a class="up" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg>All topics</a></div>
   </section>
@@ -215,7 +247,8 @@
   <h3>To sign out</h3>
   <p>Tap <b>Sign Out</b> at the end of Profile. <b>Keep</b> leaves your logbook on the device for the next time you sign in. <b>Remove from this device</b> takes it off, and asks about a backup first.</p>
   <h3>To delete everything</h3>
-  <p>Both are at the end of Data &amp; Backup, and neither can be undone. <b>Delete All Local Data</b> empties the logbook on this device, and keeps your account and your iCloud backups. <b>Delete Account</b> removes your account, your logbook on this device, and your iCloud backups if iCloud can be reached.</p>
+  <p>Both are at the end of Data &amp; Backup, and neither can be undone. <b>Delete All Local Data</b> empties the logbook on this device, and keeps your account and your iCloud backups. <b>Delete Account</b> removes your account, your logbook on this device, and your backups and synced logbook in iCloud if iCloud can be reached.</p>
+  <p>With iCloud Sync on, either one ends it on this device. Your other devices keep their own copy.</p>
   <a class="up" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg>All topics</a></div>
   </section>
   <p class="note">Currency and limits in PilotsDB are a planning aid. Check the rules that apply to you. The pictures show a made-up logbook. Questions? See the <a href="../faq/">FAQ</a> or <a href="../support/">write to me</a>.</p>

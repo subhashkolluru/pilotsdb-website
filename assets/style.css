@@ -80,6 +80,18 @@ img { display: block; max-width: 100%; height: auto; }
 .feature .shot { margin: 30px auto 0; width: min(290px, 100% - 60px); height: 400px; flex: none; margin-top: auto; padding-top: 30px; }
 .feature.night { background: var(--night); color: #FFFFFF; border-color: var(--night-edge); }
 .feature.night .words p { color: #A6A6AE; }
+/* Drawings where there is no picture. */
+.draw { width: 100%; height: 330px; margin-top: auto; padding: 32px 36px 0; }
+.draw:has(.devices) { display: grid; align-items: center; padding-top: 0; }
+.draw table { width: 100%; border-collapse: collapse; background: var(--page); border-radius: 18px 18px 0 0; overflow: hidden; font-size: 15px; font-variant-numeric: tabular-nums; }
+.draw th, .draw td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); white-space: nowrap; }
+.draw th { font-weight: 600; background: var(--soft); }
+.draw tr > :last-child { text-align: right; border-right: 0; }
+.devices { display: block; width: 100%; max-width: 470px; margin: 0 auto; }
+.devices .shell { fill: #0C0C0E; stroke: #8A8A94; }
+.devices .glass { fill: var(--page); }
+.devices .mark { fill: none; stroke: var(--wings); stroke-width: 26; stroke-linejoin: round; }
+.devices text { font: 600 13px -apple-system, system-ui, sans-serif; fill: var(--quiet); text-anchor: middle; }
 .wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); min-height: 440px; }
 .wide .words { padding: 36px; display: grid; gap: 10px; align-content: center; }
 .wide .words p { color: var(--quiet); }
@@ -96,15 +108,6 @@ img { display: block; max-width: 100%; height: auto; }
 .pair p + p { margin-top: 14px; }
 .pair .quiet { color: var(--quiet); }
 .pair .rows + p { margin-top: 12px; }
-.pair .next svg { background: var(--soft); color: var(--text); }
-.maker { grid-column: 1 / -1; }
-/* With room for two columns, its two paragraphs line up with the two cards above it. */
-@supports (grid-template-columns: subgrid) { @media (min-width: 641px) {
-  .maker { display: grid; grid-template-columns: subgrid; }
-  .maker h2 { grid-column: 1 / -1; }
-  .maker p { padding-right: 37px; }
-  .pair .maker p + p { margin-top: 0; padding: 0 0 0 37px; }
-} }
 .note { margin-top: 20px; font-size: 14px; color: var(--quiet); }
 
 /* Support and privacy */
@@ -167,6 +170,9 @@ footer nav a:hover { text-decoration: underline; }
   .hero .phone { top: 128px; right: clamp(24px, 6vw, 48px); }
   .feature { grid-column: span 3; }
   .feature:last-child:not(.half) { grid-column: 1 / -1; }
+  .draw { padding-inline: 24px; }
+  .draw table { font-size: 14px; }
+  .draw th, .draw td { padding: 11px 8px; }
   .wide { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .wide .words { padding-bottom: 0; }
   .wide .pad { width: calc(100% + 120px); margin: 30px 0 -60px 30px; }
@@ -194,6 +200,8 @@ footer nav a:hover { text-decoration: underline; }
   .feature, .feature.half, .wide { grid-column: auto; }
   .feature .words, .pair .card, .wide .words { padding-left: 24px; padding-right: 24px; }
   .feature .shot { height: 340px; }
+  .draw { padding: 28px 24px 0; }
+  .draw:has(.devices) { height: auto; padding: 24px 24px 28px; }
   .wide .pad { margin-left: 24px; width: 560px; border-radius: 20px; padding: 8px; }
   .wide .pad img { border-radius: 13px; }
 }
