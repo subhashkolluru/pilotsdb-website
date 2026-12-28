@@ -124,6 +124,17 @@ img { display: block; max-width: 100%; height: auto; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .chips a { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--card); border: 1px solid var(--edge); font-size: 15px; font-weight: 600; text-decoration: none; }
 .chips a:hover { background: var(--soft); }
+/* The list of topics in the guide, and the link back to it at the end of each part. */
+.topics { padding: 26px clamp(20px, 4vw, 38px) 20px; margin-bottom: 16px; columns: 3; column-gap: 28px; }
+.topics div { break-inside: avoid; padding-bottom: 14px; }
+.topics h2 { font-size: 14px; line-height: 20px; letter-spacing: 0; font-weight: 600; color: var(--quiet); }
+.topics ul { list-style: none; padding: 0; }
+.topics li + li { border-top: 1px solid var(--line); }
+.topics a { display: flex; align-items: center; min-height: 44px; padding: 8px 0; font-size: 16px; line-height: 21px; font-weight: 600; text-decoration: none; }
+.topics a:hover { text-decoration: underline; }
+.text-card .up { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-bottom: -12px; font-size: 15px; text-decoration: none; }
+.up:hover { text-decoration: underline; }
+.up svg { width: 17px; height: 17px; }
 .with-pic { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 48px; padding-bottom: 0; }
 .with-pic .said { padding-bottom: clamp(24px, 4vw, 38px); }
 .with-pic .shot { align-self: end; height: 460px; }
@@ -166,6 +177,8 @@ footer nav a:hover { text-decoration: underline; }
   .brand { grid-column: 1 / -1; justify-self: start; }
   .tabs { margin-left: 0; }
   .tabs a { flex: 1 1 auto; justify-content: center; padding: 0 6px; font-size: 14px; }
+  .topics { columns: 2; column-gap: 20px; padding-top: 20px; }
+  .topics a { font-size: 15px; line-height: 20px; }
   .with-pic { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .with-pic .said { padding-bottom: 28px; }
   .with-pic .shot { width: min(270px, 100%); height: 340px; margin-inline: auto; }
@@ -193,5 +206,5 @@ footer nav a:hover { text-decoration: underline; }
 @media (max-height: 260px) { html { scroll-padding-top: 20px; } .bar { position: static; } }
 @media print { .bar { position: static; } }
 @media (max-width: 400px) { .tabs a { padding: 0 3px; font-size: 13px; } }
-@media (max-width: 340px) { .tabs a { padding: 0 1px; font-size: 12px; } }
+@media (max-width: 340px) { .topics { columns: 1; } .tabs a { padding: 0 1px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
