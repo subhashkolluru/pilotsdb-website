@@ -82,16 +82,13 @@ img { display: block; max-width: 100%; height: auto; }
 .feature.night .words p { color: #A6A6AE; }
 /* Drawings where there is no picture. */
 .draw { width: 100%; height: 330px; margin-top: auto; padding: 32px 36px 0; }
-.draw:has(.devices) { display: grid; align-items: center; padding-top: 0; }
+.draw:has(.devices) { display: grid; place-items: center; height: auto; padding: 30px 14px 22px; }
 .draw table { width: 100%; border-collapse: collapse; background: var(--page); border-radius: 18px 18px 0 0; overflow: hidden; font-size: 15px; font-variant-numeric: tabular-nums; }
 .draw th, .draw td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); white-space: nowrap; }
 .draw th { font-weight: 600; background: var(--soft); }
 .draw tr > :last-child { text-align: right; border-right: 0; }
-.devices { display: block; width: 100%; max-width: 470px; margin: 0 auto; }
-.devices .shell { fill: #0C0C0E; stroke: #8A8A94; }
-.devices .glass { fill: var(--page); }
-.devices .mark { fill: none; stroke: var(--wings); stroke-width: 26; stroke-linejoin: round; }
-.devices text { font: 600 13px -apple-system, system-ui, sans-serif; fill: var(--quiet); text-anchor: middle; }
+.devices { display: block; width: min(600px, 100%); }
+.devices img { display: block; width: 100%; height: auto; }
 .wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); min-height: 440px; }
 .wide .words { padding: 36px; display: grid; gap: 10px; align-content: center; }
 .wide .words p { color: var(--quiet); }
@@ -201,7 +198,7 @@ footer nav a:hover { text-decoration: underline; }
   .feature .words, .pair .card, .wide .words { padding-left: 24px; padding-right: 24px; }
   .feature .shot { height: 340px; }
   .draw { padding: 28px 24px 0; }
-  .draw:has(.devices) { height: auto; padding: 24px 24px 28px; }
+  .draw:has(.devices) { padding: 24px 8px 18px; }
   .wide .pad { margin-left: 24px; width: 560px; border-radius: 20px; padding: 8px; }
   .wide .pad img { border-radius: 13px; }
 }
