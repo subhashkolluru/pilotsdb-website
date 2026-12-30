@@ -31,12 +31,15 @@ if (list) {
     const q = $('#q').value.trim().toLowerCase(), kind = $('#kind').value, sort = $('#sort').value;
     let n = 0;
     for (const r of rows) { const on = (state === 'all' || r.dataset.state === state) && (!kind || r.dataset.kind === kind) && r.dataset.q.includes(q); r.hidden = !on; n += on; }
-    const key = r => sort === 'name' ? $('h2', r).textContent.toLowerCase() : r.dataset.end;
+    const key = r => sort === 'name' ? $('h2', r).textContent.toLowerCase() : sort === 'n' ? -r.dataset.n : r.dataset.end;
     list.append(...(sort ? [...rows].sort((a, b) => key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0) : rows));
     $('#count').textContent = n === 1 ? '1 airline' : n + ' airlines'; $('#nomatch').hidden = n > 0;
   };
   $('#q').oninput = $('#kind').onchange = $('#sort').onchange = draw;
-  $('#states').onclick = e => { const b = e.target.closest('button'); if (!b) return; state = b.dataset.s; press($('#states'), b); draw(); };
+  $('#states').onclick = e => { const b = e.target.closest('button'); if (!b) return; state = b.dataset.s; press($('#states'), b); draw(); const s = $('#states'); s.scrollLeft = b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2; };
+  /* On a phone the filters are one row that slides: the edge fades while there is more to see. */
+  const edge = () => { const s = $('#states'); s.classList.toggle('more', s.scrollLeft + s.clientWidth < s.scrollWidth - 2); };
+  $('#states').addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge();
   list.onchange = e => { const id = e.target.value; if (e.target.checked) { picked.push(id); if (picked.length > 3) picked.shift(); } else picked = picked.filter(x => x !== id); drawTray(); };
   draw(); drawTray();
   addEventListener('pageshow', e => { if (e.persisted) { draw(); drawTray(); } });
@@ -65,9 +68,9 @@ for (const page of $$('[data-air]')) {
 const LABEL = { guarantee: 'Minimum guarantee', perdiem: 'Per diem', retire: 'Retirement', days: 'Schedule and days off', bases: 'Bases', vacation: 'Vacation' };
 const chosen = {}; let yearly = false;
 const drawVs = () => {
-  const opts = [...AIR].sort((a, b) => a.name.localeCompare(b.name)), S = picked.map(k => by[k]);
+  const groups = [...new Set(AIR.map(a => a.g))], S = picked.map(k => by[k]);
   const table = a => a.tables[chosen[a.id] || 0];
-  $('#pickers').innerHTML = [0, 1, 2].map(i => `<select class="field" id="p${i}" aria-label="Airline ${i + 1}"><option value="">${i < 2 ? 'Pick an airline' : picked[2] ? 'Only two airlines' : 'Add a third airline'}</option>${opts.map(a => `<option value="${a.id}" ${picked[i] === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}</select>`).join('');
+  $('#pickers').innerHTML = [0, 1, 2].map(i => `<select class="field" id="p${i}" aria-label="Airline ${i + 1}"><option value="">${i < 2 ? 'Pick an airline' : picked[2] ? 'Only two airlines' : 'Add a third airline'}</option>${groups.map(g => `<optgroup label="${g}">${AIR.filter(a => a.g === g).map(a => `<option value="${a.id}" ${picked[i] === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}</optgroup>`).join('')}</select>`).join('');
   $$('#pickers select').forEach((s, i) => s.onchange = () => {
     const p = $$('#pickers select').map(x => x.value), was = picked[i] || '';
     p.forEach((v, k) => { if (k !== i && v && v === s.value) p[k] = was; });   // picking one that is already there swaps the two
