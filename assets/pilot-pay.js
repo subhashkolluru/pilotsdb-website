@@ -11,7 +11,7 @@ const money = (v, unit) => { if (unit !== 'h') return '$' + comma(Math.round(v))
 const PER = { h: 'an hour', y: 'a year' }, STATE = { current: 'Current', talks: 'In negotiation', new: 'New deal', expired: 'Expired', none: 'No date found' };
 const about = (v, t) => money(Math.floor(v * t.eh * 12 / 100 + .5) * 100, 'y');   // a year, to the nearest $100; eh = the hours a month
 /* Every amount says which dollar it is. */
-const coin = c => `<i class="cur">\u00a0${c}</i>`, coins = (t, c) => t.replace(/\$\d[\d,]*(?:\.\d+)?(?: to (?:nearly |more than )?\$\d[\d,]*(?:\.\d+)?)?/g, m => m + coin(c));
+const coin = c => `<i class="cur">\u00a0${c}</i>`, coins = (t, c) => t.replace(/\$\d(?:[\d,]*\d)?(?:\.\d+)?(?: to (?:nearly |more than )?\$\d(?:[\d,]*\d)?(?:\.\d+)?)?/g, m => m + coin(c));
 const press = (box, b) => { for (const x of box.children) x.setAttribute('aria-pressed', x === b); };
 let picked = ['westjet-encore', 'morningstar'];
 
@@ -45,7 +45,7 @@ if (list) {
     /* Someone who looks for an airline in the line under the list is told so. */
     const names = q ? $$('#nopay > :not([hidden]) a').filter(a => a.dataset.q.includes(q)).map(a => a.textContent) : [];
     $('#nomatch').hidden = n > 0;
-    $('#nomatch').textContent = names.length ? `No public pay yet for ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]}. See the line under this list.` : other ? `No match in ${LAND[land]}. Choose All to look in both countries.` : 'No airline with pay matches.';
+    $('#nomatch').textContent = names.length ? `Pay is not public for ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]}. See the line under this list.` : other ? `No match in ${LAND[land]}. Choose All to look in both countries.` : 'No airline with pay matches.';
   };
   const setLand = k => { land = LAND[k] ? k : 'all'; press($('#countries'), $(`[data-c=${land}]`, $('#countries'))); };
   $('#q').oninput = $('#kind').onchange = $('#sort').onchange = draw;
@@ -97,18 +97,18 @@ const drawVs = () => {
   $('#vsmix').hidden = new Set(S.map(a => a.cur)).size < 2;
   const blank = [];
   /* A row that nobody can fill is left out, and named once under the table. */
-  const row = (h, f, cls = '') => { const v = S.map(f); if (v.every(x => !x || x.gap)) { blank.push(h); return ''; } return `<h3>${h}</h3>` + v.map(x => !x || x.gap ? `<p class="gap">${x ? x.gap : 'Not public yet'}</p>` : `<p class="${cls}">${x}</p>`).join(''); };
+  const row = (h, f, cls = '') => { const v = S.map(f); if (v.every(x => !x || x.gap)) { blank.push(h); return ''; } return `<h3>${h}</h3>` + v.map(x => !x || x.gap ? `<p class="gap">${x ? x.gap : 'Not public'}</p>` : `<p class="${cls}">${x}</p>`).join(''); };
   const pay = (seat, r) => a => {
-    const t = table(a); if (!t) return { gap: '<span aria-label="Not public yet">–</span>' };
+    const t = table(a); if (!t) return { gap: '<span aria-label="Not public">–</span>' };
     if (!t[seat].length) return { gap: 'Captains only' };
     const c = col(t.dates), x = t[seat].map(v => v[c]).filter(Boolean), p = r < 0 ? x.at(-1) : x[r]; if (!p) return { gap: 'No such step' };
     const end = r < 0 ? ', step ' + x.length : '';
-    if (yearly && t.unit === 'h') return `${about(p, t)}${coin(a.cur)}<small>a year at ${t.eh} h a month${end}</small>`;
-    return `${money(p, t.unit)}${coin(a.cur)}<small>${PER[t.unit]}${end}</small>`;
+    if (yearly && t.unit === 'h') return `${about(p, t)}${coin(a.cur)}<small>a year at ${t.eh} h a month${end}${a.old ? ', previous agreement' : ''}</small>`;
+    return `${money(p, t.unit)}${coin(a.cur)}<small>${PER[t.unit]}${end}${a.old ? ', previous agreement' : ''}</small>`;
   };
   const block = (title, rows) => { const s = rows.join(''); return s ? `<h2>${title}</h2>${s}` : ''; };
-  const scale = a => { const t = table(a); if (!t) return { gap: a.link ? `<a href="${a.link}">On the airline’s own site</a>` : a.own ? 'Only a few rates are public' : a.adv ? 'Full pay table not public yet' : 'Pay table not public yet' };
-    return (a.tables.length > 1 ? `<select class="field" data-t="${a.id}" id="vt-${a.id}" aria-label="Aircraft, ${a.name}">${a.tables.map((x, i) => `<option value="${i}" ${i === (chosen[a.id] || 0) ? 'selected' : ''}>${x.name}</option>`).join('')}</select>` : t.name) + `<small>${a.old ? 'Older table, from ' : 'From '}${day(t.dates[col(t.dates)])}</small>`; };
+  const scale = a => { const t = table(a); if (!t) return { gap: a.link ? `<a href="${a.link}">On the airline’s own site</a>` : a.own ? 'Only a few rates are public' : a.adv ? 'Full pay table not public' : 'Pay table not public' };
+    return (a.tables.length > 1 ? `<select class="field" data-t="${a.id}" id="vt-${a.id}" aria-label="Aircraft, ${a.name}">${a.tables.map((x, i) => `<option value="${i}" ${i === (chosen[a.id] || 0) ? 'selected' : ''}>${x.name}</option>`).join('')}</select>` : t.name) + `<small>${a.old ? `Previous agreement, ${a.prev}. Rates from ` : 'From '}${day(t.dates[col(t.dates)])}</small>`; };
   const steps = blank.length;
   let h = S.map(a => `<p class="who"><a href="../${a.id}/">${a.name}</a></p>`).join('')
     + row('Agreement', a => `<span class="tag ${a.state}">${STATE[a.state]}</span><small>${a.dates}</small>`) + row('Aircraft', a => a.fleet);
