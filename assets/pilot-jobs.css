@@ -213,3 +213,10 @@ footer { margin-top: 40px; }
   .air { font-size: 18px !important; line-height: 26px; } h1 .seat { padding: 3px 13px; font-size: 16px; line-height: 24px; } .pay-head h1 { text-wrap: wrap; }
 }
 @media (hover: none) { .jobs li:hover { background: none; } .jobs li:hover .name { text-decoration: none; } .jobs li:hover .seat { background: var(--soft); } }
+/* The PilotsDB app card, same as on the pay pages */
+.appcard { margin-top: 40px; }
+.appcard .card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: 24px 28px; }
+.appcard h2 { font-size: 20px; line-height: 26px; }
+.appcard p { margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--quiet); }
+.appcard a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--pill); color: var(--on-pill); font-size: 15px; font-weight: 600; text-decoration: none; }
+.appcard a:hover { opacity: .86; }
