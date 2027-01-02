@@ -158,14 +158,19 @@ code { font: 600 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywher
 .jobhead, .jobs li { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.25fr) minmax(0, .85fr) minmax(0, 1.05fr); gap: 0 20px; }
 .jobhead { padding: 6px 28px 8px; font-size: 14px; line-height: 19px; color: var(--quiet); }
 .jobs { margin-bottom: 12px; }
-.jobs h2 { font-size: 14px; line-height: 20px; letter-spacing: 0; font-weight: 600; color: var(--quiet); padding: 16px 28px 0; }
 .jobs ul { list-style: none; padding: 0; }
-.jobs li { position: relative; padding: 10px 28px 18px; align-items: start; }
-.jobs li:not([hidden]) ~ li { border-top: 1px solid var(--line); padding-top: 16px; }
+.jobs li { position: relative; padding: 18px 28px; align-items: start; }
+.jobs li:not([hidden]) ~ li { border-top: 1px solid var(--line); }
 .jobs li:hover { background: color-mix(in srgb, var(--soft) 45%, transparent); }
-.jobs h3 { font-size: 19px; line-height: 25px; letter-spacing: -.01em; }
-.jobs h3 a { text-decoration: none; } .jobs h3 a::after { content: ""; position: absolute; inset: 0; }
-.jobs li:hover h3 a { text-decoration: underline; }
+.jobs h2 { font-size: 19px; line-height: 26px; letter-spacing: -.01em; text-wrap: wrap; }
+.jobs h2 a { text-decoration: none; } .jobs h2 a::after { content: ""; position: absolute; inset: 0; }
+.jobs .name { margin-right: 4px; } .jobs li:hover .name { text-decoration: underline; }
+.jobs .line { display: block; margin-top: 2px; font-size: 15px; line-height: 22px; letter-spacing: 0; font-weight: 500; }
+/* First officer or Captain, beside the airline's name. Two labels stay together on one line. */
+.seats, .nb { white-space: nowrap; }
+.seat { display: inline-block; vertical-align: middle; padding: 2px 10px; border-radius: 999px; background: var(--soft); color: var(--text); font-size: 13px; line-height: 20px; letter-spacing: 0; font-weight: 600; white-space: nowrap; }
+.jobs .seat { position: relative; top: -1px; } .jobs li:hover .seat { background: color-mix(in srgb, var(--soft) 82%, var(--text)); }
+h1 .seat { padding: 4px 16px; font-size: 18px; line-height: 26px; background: var(--card); border: 1px solid var(--edge); } .more .seats { flex: none; }
 .jobs small { display: block; font-size: 14px; line-height: 21px; color: var(--quiet); }
 .num b.none, .num b.d { font-size: 16px; font-weight: 400; } .num b.none { color: var(--quiet); }
 .rtag { padding: 0 8px; font-size: 13px; line-height: 18px; }
@@ -182,21 +187,21 @@ code { font: 600 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywher
 .idle li { padding: 15px 28px; box-shadow: 0 -1px 0 var(--line); } 
 .idle li a { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; min-height: 30px; text-decoration: none; } .idle li a:hover { text-decoration: underline; }
 .idle svg, .more svg { color: var(--quiet); flex: none; } .idle small { display: block; font-size: 14px; line-height: 20px; color: var(--quiet); }
-.air { font-size: 21px !important; line-height: 29px; }
+.air { font-size: 21px !important; line-height: 29px; color: var(--text) !important; font-weight: 600; } .air + p { font-size: 17px; line-height: 25px; margin-top: -8px; }
 .acts a { gap: 8px; } .acts { margin-top: 10px; }
 .key { padding: 22px 24px; } .key b { font-size: clamp(22px, 2.3vw, 29px); } .key b.none { font-size: 18px; } .key small { min-height: 19px; }
 .two .col { display: grid; gap: 20px; } .two { margin-bottom: 20px; }
 .sheet > .desc { font-size: 17px; line-height: 27px; color: var(--text); } .sheet > .big { font-size: 21px; color: var(--text); font-weight: 600; }
 .sheet > .rhead + table { margin-top: 6px; } .reps td.blank { color: var(--quiet); font-weight: 400; }
 .more ul { list-style: none; padding: 0; } .more li { border-top: 1px solid var(--line); } .more li:first-child { border-top: 0; }
-.more li a { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; text-decoration: none; } .more li a:hover { text-decoration: underline; }
+.more li a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 0; font-weight: 600; text-decoration: none; } .more li a:hover { text-decoration: underline; }
 .text-card .pt td:first-child { width: 130px; }
 footer { margin-top: 40px; }
 @media (max-width: 960px) { .tools:has(#find) { grid-template-columns: auto minmax(0, 1fr); } .tools #find { grid-column: 1 / -1; } }
 @media (max-width: 860px) {
   .jobhead { display: none; }
   .jobs li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; padding-inline: 20px; }
-  .jobs h2 { padding-inline: 20px; } .jobs .who, .jobs .when { grid-column: 1 / -1; }
+  .jobs .who, .jobs .when { grid-column: 1 / -1; }
   .jobs .num::before { content: attr(data-l); display: block; font-size: 13px; line-height: 18px; color: var(--quiet); }
   .jobs .when { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .jobs .when::before { font-size: 14px; line-height: 21px; } .jobs .when b { font-size: 14px; line-height: 21px; } .jobs .when small { margin-left: auto; }
   .idle li { padding-inline: 20px; }
@@ -205,6 +210,6 @@ footer { margin-top: 40px; }
   .tools:has(#find) { grid-template-columns: minmax(0, 1fr); } .tools #seat { display: flex; } #seat button { flex: 1 1 auto; padding: 0 8px; }
   .post { padding: 24px 20px; } .post > div:first-child { flex-basis: 100%; } .post .go { flex: 1 1 100%; } .post .pill { width: 100%; }
   .idle ul { grid-template-columns: minmax(0, 1fr); } .acts a { flex: 1 1 100%; justify-content: center; }
-  .air { font-size: 18px !important; line-height: 26px; } .pay-head h1 { text-wrap: wrap; }
+  .air { font-size: 18px !important; line-height: 26px; } h1 .seat { padding: 3px 13px; font-size: 16px; line-height: 24px; } .pay-head h1 { text-wrap: wrap; }
 }
-@media (hover: none) { .jobs li:hover { background: none; } .jobs li:hover h3 a { text-decoration: none; } }
+@media (hover: none) { .jobs li:hover { background: none; } .jobs li:hover .name { text-decoration: none; } .jobs li:hover .seat { background: var(--soft); } }
