@@ -1,0 +1,14 @@
+/* Regs by PilotsDB: what these pages add to style.css */
+.empty { display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 24px; width: 100%; aspect-ratio: 760 / 1652; border-radius: 13.5% / 6.2%; background: var(--soft); color: var(--text); font-size: 15px; line-height: 21px; }
+.empty b { font-size: 15px; } .empty span { color: var(--quiet); max-width: 15em; }
+.phone .empty { place-content: start center; padding-top: 30%; }
+.pad .empty { aspect-ratio: 1800 / 1257; border-radius: 16px; }
+.hero .pad .empty { place-content: start; justify-items: start; text-align: left; padding: 34px; }
+.pill.soon { background: none; color: var(--quiet); border: 1.5px dashed var(--wings); }
+.hero .app { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 0 0 1px var(--edge); }
+.tabs.few a { padding-inline: 20px; }
+.later { background: var(--soft); border-radius: 8px; padding: 2px 8px; }
+.pair + .pair { margin-top: 20px; }
+.pair .card > .small { font-size: 15px; line-height: 23px; color: var(--quiet); }
+.pair a { font-weight: 600; }
+@media (max-width: 760px) { .hero .pad .empty { padding: 22px; } .tabs.few { grid-column: 1 / -1; } }
