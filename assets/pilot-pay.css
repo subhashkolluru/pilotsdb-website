@@ -170,3 +170,10 @@ code { font: 600 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywher
 @media (max-width: 440px) { .scale td small { font-size: 13px; letter-spacing: -.01em; } .scale td { padding-left: 6px; } }
 @media (max-width: 380px) { .scale td small, .reps td small { white-space: normal; } }
 .vs .cur { white-space: nowrap; } .vs .replist b { overflow-wrap: normal; }
+/* The app, at the bottom of each pay page */
+.appcard { margin-top: 40px; }
+.appcard .card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: 24px 28px; }
+.appcard h2 { font-size: 20px; line-height: 26px; }
+.appcard p { margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--quiet); }
+.appcard a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--pill); color: var(--on-pill); font-size: 15px; font-weight: 600; text-decoration: none; }
+.appcard a:hover { opacity: .86; }
