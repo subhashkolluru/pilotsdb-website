@@ -33,7 +33,10 @@ if (list) {
     for (const r of rows) { const on = (state === 'all' || r.dataset.state === state) && (!kind || r.dataset.kind === kind) && r.dataset.q.includes(q); r.hidden = !on; n += on; }
     const key = r => sort === 'name' ? $('h2', r).textContent.toLowerCase() : sort === 'n' ? -r.dataset.n : r.dataset.end;
     list.append(...(sort ? [...rows].sort((a, b) => key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0) : rows));
-    $('#count').textContent = n === 1 ? '1 airline' : n + ' airlines'; $('#nomatch').hidden = n > 0;
+    $('#count').textContent = (n === 1 ? '1 airline' : n + ' airlines') + ' with pay'; $('#nomatch').hidden = n > 0;
+    /* Someone who looks for an airline in the line under the list is told so. */
+    const names = q ? $$('#nopay a').filter(a => a.dataset.q.includes(q)).map(a => a.textContent) : [];
+    $('#nomatch').textContent = names.length ? `No public pay yet for ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]}. See the line under this list.` : 'No airline with pay matches.';
   };
   $('#q').oninput = $('#kind').onchange = $('#sort').onchange = draw;
   $('#states').onclick = e => { const b = e.target.closest('button'); if (!b) return; state = b.dataset.s; press($('#states'), b); draw(); const s = $('#states'); s.scrollLeft = b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2; };

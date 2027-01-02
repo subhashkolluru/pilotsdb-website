@@ -145,3 +145,6 @@ code { font: 600 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywher
 .replist { display: grid; gap: 8px; margin: 8px 0; }
 .replist > span { display: block; }
 @media (max-width: 860px) { .wait.rep { grid-template-columns: minmax(0, 1fr); gap: 4px; justify-items: start; } .wait.rep small { grid-column: 1; } }
+/* The airlines with no public pay yet, in one line under the list */
+.nopay { margin-top: 18px; }
+.nopay a { display: inline-block; padding: 3px 0; }
