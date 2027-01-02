@@ -171,6 +171,11 @@ code { font: 600 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywher
 .rtag { padding: 0 8px; font-size: 13px; line-height: 18px; }
 .rtag.table, .rtag.ad { border-style: solid; } .rtag.table { border-color: transparent; background: var(--mark-fill); color: var(--mark); }
 .small-stale { color: var(--text) !important; font-weight: 600; }
+/* An airline can send a job */
+.post { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 28px; margin-top: 28px; }
+.post > div:first-child { flex: 1 1 420px; } .post h2 { font-size: 23px; line-height: 29px; margin-bottom: 6px; } .post p { color: var(--quiet); font-size: 16px; line-height: 24px; max-width: 42em; }
+.post .go { display: grid; gap: 8px; justify-items: center; } .post small { font-size: 14px; line-height: 20px; color: var(--quiet); user-select: all; -webkit-user-select: all; }
+.rtag.by { border-style: solid; } .jobs .who .rtag.by { margin-left: 8px; }
 .idle { margin-top: 44px; } .idle h2 { font-size: 23px; margin: 30px 4px 6px; } .idle > p { color: var(--quiet); font-size: 16px; margin: 0 4px 14px; }
 .idle ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .idle > ul:last-child { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
@@ -198,6 +203,7 @@ footer { margin-top: 40px; }
 }
 @media (max-width: 640px) {
   .tools:has(#find) { grid-template-columns: minmax(0, 1fr); } .tools #seat { display: flex; } #seat button { flex: 1 1 auto; padding: 0 8px; }
+  .post { padding: 24px 20px; } .post > div:first-child { flex-basis: 100%; } .post .go { flex: 1 1 100%; } .post .pill { width: 100%; }
   .idle ul { grid-template-columns: minmax(0, 1fr); } .acts a { flex: 1 1 100%; justify-content: center; }
   .air { font-size: 18px !important; line-height: 26px; } .pay-head h1 { text-wrap: wrap; }
 }
