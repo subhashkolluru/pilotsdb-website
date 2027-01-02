@@ -24,9 +24,9 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 42px; 
 .list li { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) 48px; gap: 0 18px; align-items: center; padding: 14px 14px 14px 28px; border-top: 1px solid var(--line); position: relative; }
 .list li:first-child { border-top: 0; }
 .list li:hover { background: color-mix(in srgb, var(--soft) 45%, transparent); }
-.list h2 { font-size: 18px; line-height: 24px; letter-spacing: -.01em; }
-.list h2 a { text-decoration: none; }
-.list h2 a::after { content: ""; position: absolute; inset: 0 62px 0 0; }
+.list h3 { font-size: 18px; line-height: 24px; letter-spacing: -.01em; }
+.list h3 a { text-decoration: none; }
+.list h3 a::after { content: ""; position: absolute; inset: 0 62px 0 0; }
 .list small, .key small { display: block; font-size: 14px; line-height: 19px; color: var(--quiet); }
 .num b { display: block; font-size: 18px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .wait { grid-column: span 3; font-size: 15px; line-height: 21px; color: var(--quiet); }
@@ -148,3 +148,25 @@ code { font: 600 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywher
 /* The airlines with no public pay yet, in one line under the list */
 .nopay { margin-top: 18px; }
 .nopay a { display: inline-block; padding: 3px 0; }
+
+/* Two countries in one list */
+.cur { font-style: normal; }
+:is(.num b, .key b, .vs .big, .scale td, .reps td) > .cur { font-size: .7em; font-weight: 600; letter-spacing: 0; color: var(--quiet); }
+#countries { margin-bottom: 14px; }
+#countries button[aria-pressed=true] { background: var(--pill); color: var(--on-pill); }
+.country > h2 { font-size: 24px; line-height: 30px; margin: 0 4px 14px; }
+.country > h2 small { display: inline-block; margin-left: 8px; font-size: 15px; line-height: 21px; font-weight: 400; letter-spacing: 0; color: var(--quiet); }
+.country:not([hidden]) ~ .country { margin-top: 36px; }
+.rtag.solid { border-style: solid; }
+.list .from { grid-column: 3 / 6; margin-top: 4px; }
+@media (min-width: 861px) {
+  .list li:has(.from) .who { grid-area: 1 / 1 / 3 / 2; } .list li:has(.from) .st { grid-area: 1 / 2 / 3 / 3; } .list li:has(.from) .pick { grid-area: 1 / 6 / 3 / 7; }
+}
+.mixed { border: 1.5px solid var(--edge); margin: 0 0 16px; background: var(--card); font-size: 15px; line-height: 22px; }
+@media (max-width: 860px) {
+  .list .from { grid-column: 1 / 5; }
+  .list .num b > .cur { display: block; font-size: 13px; line-height: 17px; text-indent: -.28em; }
+}
+@media (max-width: 440px) { .scale td small { font-size: 13px; letter-spacing: -.01em; } .scale td { padding-left: 6px; } }
+@media (max-width: 380px) { .scale td small, .reps td small { white-space: normal; } }
+.vs .cur { white-space: nowrap; } .vs .replist b { overflow-wrap: normal; }
